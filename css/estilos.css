@@ -312,32 +312,46 @@ input.num.editado { border-color: var(--ambar); background: var(--ambar-f); }
 /* Tutor real */
 .msg .tipo-respuesta { display: inline-flex; margin: 0 0 6px; }
 .msg.tutor .etiqueta.tipo-respuesta { display: table; }
-.cita-tutor { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--turquesa); background: var(--turquesa-f); border-radius: 0 8px 8px 0; font-style: italic; color: #24414A; font-size: 13.5px; }
-.cita-tutor span { display: block; font-style: normal; font-size: 12px; color: var(--turquesa); font-weight: 600; margin-top: 3px; }
+.cita-tutor { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--turquesa-vivo); background: var(--turquesa-f); border-radius: 0 10px 10px 0; font-style: italic; color: var(--marino); font-size: 13.5px; line-height: 1.5; }
+.cita-tutor span { display: block; font-style: normal; font-size: 12px; color: var(--turquesa); font-weight: 600; margin-top: 4px; }
 .aviso-cita { color: var(--suave); }
-.msg.error { border-color: #F2B8B3; background: var(--rojo-f); color: var(--rojo); }
+.msg.error { border: 1px solid #F2B8B3; background: var(--rojo-f); color: var(--rojo); box-shadow: inset 3px 0 0 var(--rojo); }
 .resumen-material { margin-top: 8px; }
 .leyenda-notas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; font-size: 13px; }
 
 /* ---------- Chat del tutor ---------- */
 .chat-tarjeta { display: flex; flex-direction: column; }
-.chat { height: 430px; overflow-y: auto; background: #F8FAFE; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 14.5px; }
-.msg.tutor { background: #fff; border: 1px solid var(--borde); align-self: flex-start; border-bottom-left-radius: 4px; }
-.msg.alumno { background: var(--puce-2); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-.msg .fuente { display: flex; gap: 5px; align-items: center; margin-top: 7px; font-size: 12px; color: var(--turquesa); font-weight: 600; }
-.escribiendo { align-self: flex-start; color: var(--suave); font-size: 13px; font-style: italic; }
-.entrada { display: flex; gap: 8px; margin-top: 12px; }
-.atajos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-.atajos button { background: #fff; border: 1px solid #C8D3E3; color: var(--puce); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
-.atajos button:hover { background: var(--puce-claro); }
+/* Estudiante a la derecha en marino; tutor a la izquierda en blanco. Ancho de lectura cómodo. */
+.chat {
+  height: 500px; overflow-y: auto; border: 1px solid var(--borde); border-radius: var(--radio); padding: var(--e-4);
+  display: flex; flex-direction: column; gap: var(--e-3); scroll-behavior: smooth;
+  background: radial-gradient(circle at 1px 1px, rgba(15,30,74,.05) 1px, transparent 0) 0 0 / 18px 18px, var(--superficie-2);
+}
+.msg { max-width: min(80%, 560px); padding: 12px 16px; border-radius: 18px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; animation: entra .2s ease-out; }
+.msg.tutor { background: #fff; border: 1px solid var(--borde); align-self: flex-start; border-bottom-left-radius: 6px; box-shadow: 0 1px 2px rgba(15,30,74,.05), 0 4px 12px rgba(15,30,74,.04); }
+.msg.alumno { background: var(--marino); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; box-shadow: 0 4px 12px rgba(15,30,74,.15); }
+.msg .fuente { display: flex; gap: 5px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--turquesa); font-weight: 600; }
+/* «El tutor está escribiendo…» con tres puntos animados */
+.escribiendo { align-self: flex-start; color: var(--suave); font-size: 13.5px; font-style: italic; background: #fff; border: 1px solid var(--borde); border-radius: 18px; border-bottom-left-radius: 6px; padding: 10px 16px; display: inline-flex; align-items: center; gap: 8px; }
+.escribiendo::after { content: ""; width: 26px; height: 6px; background: radial-gradient(circle, var(--turquesa-vivo) 2.5px, transparent 3px) 0 0 / 9px 6px repeat-x; animation: puntos 1s steps(4) infinite; }
+@keyframes puntos { from { width: 0; } to { width: 27px; } }
+/* Chat vacío: frase útil centrada, sin burbuja ni animación */
+.escribiendo.chat-vacio { align-self: center; margin: auto 0; background: none; border: none; font-style: normal; text-align: center; color: var(--suave); }
+.escribiendo.chat-vacio::after { display: none; }
+.entrada { display: flex; gap: var(--e-2); margin-top: var(--e-3); }
+.entrada input { border-radius: 999px; padding-left: 18px; }
+.entrada .btn { border-radius: 999px; }
+.atajos { display: flex; gap: var(--e-2); flex-wrap: wrap; margin-top: var(--e-3); }
+.atajos button { background: #fff; border: 1px solid #C9CEDA; color: var(--marino); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; transition: background .15s, border-color .15s; }
+.atajos button:hover { background: var(--puce-claro); border-color: var(--marino-2); }
 .atajos button.trampa { border-style: dashed; border-color: var(--coral); color: var(--coral); }
 .atajos button.trampa:hover { background: var(--coral-f); }
+/* Escalera de pistas */
 .camino { list-style: none; padding: 0; margin: 0; }
-.camino li { display: flex; gap: 10px; align-items: center; padding: 7px 0; font-size: 14px; color: var(--suave); }
-.camino li i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; background: #EEF2F7; flex: none; }
+.camino li { display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; color: var(--suave); }
+.camino li i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; background: #EFEBE1; flex: none; }
 .camino li.hecho { color: var(--verde); } .camino li.hecho i { background: var(--verde); color: #fff; }
-.camino li.actual { color: var(--puce); font-weight: 600; } .camino li.actual i { background: var(--puce-2); color: #fff; }
+.camino li.actual { color: var(--marino); font-weight: 600; } .camino li.actual i { background: var(--amarillo); color: var(--marino); box-shadow: 0 0 0 4px var(--amarillo-f); }
 
 /* ---------- Panel ---------- */
 .barra-fila { display: grid; grid-template-columns: 230px 1fr 60px; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
