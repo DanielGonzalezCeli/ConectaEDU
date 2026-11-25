@@ -110,7 +110,7 @@ function vistaTutorReal() {
       };
       if (!st.mensajes.length) {
         const d = document.createElement('div');
-        d.className = 'escribiendo';
+        d.className = 'escribiendo chat-vacio'; // chat-vacio: solo estilo (sin puntos animados)
         d.textContent = st.material.length ? 'Escribe una pregunta sobre el material.' : 'Primero agrega material a la izquierda.';
         chat.appendChild(d);
       }
