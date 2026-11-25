@@ -360,25 +360,33 @@ input.num.editado { border-color: var(--ambar); background: var(--ambar-f); }
 .info-sim svg.ico { color: var(--suave); margin-top: 1px; }
 
 /* ---------- Pantalla de ingreso ---------- */
-.ingreso { display: grid; grid-template-columns: 1.1fr 1fr; min-height: calc(100vh - 33px); }
+.ingreso { display: grid; grid-template-columns: 1.1fr 1fr; min-height: calc(100vh - 35px); }
 .ingreso .hero {
-  background: radial-gradient(circle at 15% 20%, rgba(47,183,170,.35), transparent 40%),
-              radial-gradient(circle at 85% 80%, rgba(100,71,209,.35), transparent 45%),
-              linear-gradient(160deg, #0B3A6E, #123F78 60%, #1F5FA8);
-  color: #fff; padding: 56px 56px; display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(circle at 12% 18%, rgba(25,181,165,.30), transparent 42%),
+              radial-gradient(circle at 92% 88%, rgba(255,194,46,.14), transparent 40%),
+              linear-gradient(165deg, var(--marino) 0%, #142862 60%, var(--marino-2) 100%);
+  color: #fff; padding: var(--e-7) 64px; display: flex; flex-direction: column; justify-content: center;
 }
-.ingreso .hero h1 { font-size: 36px; margin: 22px 0 10px; }
-.ingreso .hero p { font-size: 16.5px; opacity: .9; max-width: 480px; margin: 0 0 28px; }
-.ventaja { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; max-width: 470px; }
-.ventaja .icono { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: rgba(255,255,255,.14); }
-.ventaja b { display: block; font-size: 15.5px; }
-.ventaja span { font-size: 14px; opacity: .85; }
-.ingreso .formulario { display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
-.ingreso .caja { width: 100%; max-width: 400px; }
-.ingreso .caja h2 { font-size: 24px; color: var(--puce); margin-bottom: 4px; }
-.segmento { display: grid; grid-template-columns: 1fr 1fr; background: #E7ECF4; border-radius: 12px; padding: 4px; margin: 20px 0 18px; }
-.segmento button { border: none; background: transparent; padding: 10px; border-radius: 9px; font-size: 14.5px; font-weight: 600; color: var(--suave); cursor: pointer; display: flex; gap: 8px; align-items: center; justify-content: center; }
-.segmento button.activa { background: #fff; color: var(--puce); box-shadow: 0 1px 4px rgba(16,38,70,.12); }
+/* Formas decorativas suaves (solo CSS, sin imágenes) */
+.ingreso .hero::before, .ingreso .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+.ingreso .hero::before { width: 420px; height: 420px; right: -160px; top: -140px; border: 56px solid rgba(255,194,46,.10); }
+.ingreso .hero::after { width: 220px; height: 220px; left: -90px; bottom: -80px; border: 36px solid rgba(25,181,165,.16); }
+.ingreso .hero .logo { font-size: 21px; }
+.ingreso .hero h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.025em; margin: 28px 0 var(--e-4); max-width: 620px; }
+.ingreso .hero p { font-size: 17px; color: rgba(255,255,255,.88); max-width: 500px; margin: 0 0 var(--e-6); line-height: 1.6; }
+.ventaja { display: flex; gap: var(--e-4); align-items: flex-start; margin-bottom: var(--e-3); max-width: 500px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+.ventaja .icono { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--amarillo); color: var(--marino); }
+.ventaja b { display: block; font-size: 15.5px; font-family: var(--fuente-titulo); margin-bottom: 2px; }
+.ventaja span { font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.5; }
+.ingreso .formulario { display: flex; align-items: center; justify-content: center; padding: var(--e-6) var(--e-5); }
+.ingreso .caja { width: 100%; max-width: 430px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-l); padding: 36px 34px 30px; box-shadow: var(--sombra-alta); }
+.ingreso .caja h2 { font-size: 28px; color: var(--marino); margin-bottom: 6px; letter-spacing: -.02em; }
+.ingreso .caja .info-sim { margin-bottom: 0; }
+.segmento { display: grid; grid-template-columns: 1fr 1fr; background: #F1EDE2; border-radius: 12px; padding: 4px; margin: var(--e-5) 0; }
+.segmento button { border: none; background: transparent; padding: 11px 10px; border-radius: 9px; font-size: 14.5px; font-weight: 600; color: var(--suave); cursor: pointer; display: flex; gap: 8px; align-items: center; justify-content: center; transition: background .15s, color .15s; }
+.segmento button:hover { color: var(--marino); }
+.segmento button.activa { background: var(--marino); color: #fff; box-shadow: 0 2px 8px rgba(15,30,74,.25); }
 
 /* ---------- Avisos flotantes ---------- */
 .toasts { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 50; }
@@ -391,8 +399,8 @@ input.num.editado { border-color: var(--ambar); background: var(--ambar-f); }
 /* ---------- Celular y tablet ---------- */
 @media (max-width: 900px) {
   .ingreso { grid-template-columns: 1fr; }
-  .ingreso .hero { padding: 36px 24px; }
-  .ingreso .hero h1 { font-size: 28px; }
+  .ingreso .hero { padding: 40px 24px; }
+  .ingreso .hero h1 { font-size: 32px; }
   .cuerpo { flex-direction: column; }
   .lateral { width: 100%; border-right: none; border-bottom: 1px solid var(--borde); padding: 10px 12px; }
   .lateral .clase-actual { display: none; }
@@ -459,8 +467,12 @@ th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .solo-ancho { display: none; }
   .solo-movil { display: inline; }
   /* Quien entra desde el QR ve primero el formulario; la presentación queda debajo. */
-  .ingreso .formulario { order: -1; }
-  .ingreso .hero { padding: 28px 20px; }
+  .ingreso .formulario { order: -1; padding: 20px 16px; }
+  .ingreso .caja { padding: 24px 20px 20px; border-radius: var(--radio); }
+  .ingreso .caja h2 { font-size: 24px; }
+  .ingreso .hero { padding: 32px 20px; }
+  .ingreso .hero h1 { font-size: 28px; }
+  .ventaja { padding: 12px; }
   .contenido { padding: 16px 12px 40px; }
   .tarjeta { padding: 16px 14px; }
 
