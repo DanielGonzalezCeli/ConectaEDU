@@ -55,7 +55,7 @@ function marco(v) {
       '</div>' +
     '</header>' +
     '<div class="cuerpo">' + (v.lateral || '') + '<main class="contenido">' + v.html + '</main></div>' +
-    '<div class="pie">ConectaEdu · Emprendimiento Tecnológico · PUCE · Prototipo para validación, no es un producto terminado</div>';
+    '<div class="pie">Proyecto académico de Emprendimiento Tecnológico (NRC 2667), PUCE, 2026. No es un producto oficial de la PUCE. Profesor tutor: Ing. Francisco Rodríguez.</div>';
 }
 
 function enlazarMarco(raiz) {

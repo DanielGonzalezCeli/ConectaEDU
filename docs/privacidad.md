@@ -2,7 +2,7 @@
 
 Prototipo académico · PUCE
 
-Última actualización: 26 de octubre de 2026.
+Última actualización: 9 de diciembre de 2026.
 
 Esta página explica cómo trata los datos el prototipo de ConectaEDU publicado en [conectaedu-l2j8.onrender.com](https://conectaedu-l2j8.onrender.com/). Describe solo lo que hace hoy el código del [repositorio](https://github.com/DanielGonzalezCeli/ConectaEDU). Es un prototipo de un proyecto universitario, no un servicio comercial.
 
@@ -48,8 +48,7 @@ Si ocurre un error interno, el servidor anota solo el tipo de error, sin el cont
 - El contenido de los trabajos, las rúbricas y las instrucciones.
 - Los nombres de los archivos.
 - Cuentas, nombres o correos de usuarios: no existen. El «Iniciar sesión» como docente o estudiante dentro de la página es parte de la demostración y no verifica a nadie.
-- Las conversaciones con el tutor: en esta versión el tutor es una demostración simulada y sus mensajes no salen del navegador.
-- El material que se arrastra en «Material del tutor»: no se lee ni se envía; solo se muestra su nombre en la pantalla.
+- Las conversaciones con el tutor y el material que se carga en «Tutor con tu material»: el servidor no los guarda en ningún archivo, pero **sí se envían a Anthropic**, el proveedor de IA, para generar la respuesta. Viven en la memoria de la pestaña y se pierden al recargar.
 
 ## Quién tiene acceso
 
